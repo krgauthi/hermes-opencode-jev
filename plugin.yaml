@@ -1,0 +1,42 @@
+name: opencode-jev
+version: "0.1.0"
+manifest_version: 2
+api_version: 1
+description: Explicit Jev (System One) decisions over OpenCode Go — typed yes/no, choice and score judgments with calibrated probabilities from one batched request.
+author: Kris Gauthier (krgauthi)
+license: MIT
+homepage: https://github.com/krgauthi/hermes-opencode-jev
+requires_hermes: ">=1.1.0"
+tags: [jev, system-one, decision-models, opencode-go, triage, routing, classification]
+requires_env:
+  - OPENCODE_GO_API_KEY
+provides_tools:
+  - jev_evaluate
+provides_hooks: []
+provides_middleware: []
+config_schema:
+  model_name:
+    type: str
+    default: jev-1.16
+    label: Jev model
+    description: OpenCode Go System One model id (jev-1.16, jev-1.14, jev-1.13).
+  timeout_s:
+    type: int
+    default: 30
+    label: Request timeout (seconds)
+    description: Timeout for each decision request (5-120).
+  max_questions:
+    type: int
+    default: 20
+    label: Max questions per call
+    description: Maximum number of questions in one jev_evaluate call (1-64).
+  max_payload_bytes:
+    type: int
+    default: 65536
+    label: Max request payload (bytes)
+    description: Reject requests above this size instead of truncating state (1024-1048576).
+  log_decisions:
+    type: bool
+    default: false
+    label: Log decisions
+    description: Append a compact decision record (no state text) to plugin-data/opencode-jev/decisions.jsonl (mode 0600).
