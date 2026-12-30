@@ -1,5 +1,7 @@
 # opencode-jev
 
+![opencode-jev: Hermes OpenCode Jev — Noul, Choice and Score over OpenCode Go](assets/banner.jpg)
+
 Explicit Jev (TypeSafe System One) decision tool for Hermes Agent, backed by **OpenCode Go**.
 It gives the agent one typed tool, `jev_evaluate`, plus a bundled question-design skill.
 Jev returns probabilities and typed answers; your code and the main model decide what to do.
